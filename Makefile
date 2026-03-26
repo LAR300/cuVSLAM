@@ -24,7 +24,7 @@ build:
 	$(COMPOSE) build $(SERVICE)
 
 up:
-	$(COMPOSE) up -d --build $(SERVICE)
+	$(COMPOSE) up -d $(SERVICE)
 
 down:
 	$(COMPOSE) down --remove-orphans

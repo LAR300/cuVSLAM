@@ -1,5 +1,7 @@
 FROM nvidia/cuda:12.6.0-devel-ubuntu22.04
 
+ENV PIP_BREAK_SYSTEM_PACKAGES=1
+
 # Install system dependencies (CUDA dev packages provided by -devel base image)
 RUN apt-get update \
     && DEBIAN_FRONTEND="noninteractive" apt-get install -y --no-install-recommends --allow-change-held-packages \
