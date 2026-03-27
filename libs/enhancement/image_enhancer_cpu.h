@@ -22,6 +22,17 @@
 
 namespace cuvslam::enhancement {
 
+struct Settings {
+  // CLAHE
+  int clahe_tile_cols = 8;     ///< Number of tile columns
+  int clahe_tile_rows = 8;     ///< Number of tile rows
+  float clahe_clip_limit = 2.0f;  ///< Contrast clip limit (multiplier over uniform distribution)
+
+  // Unsharp mask
+  float unsharp_sigma = 1.0f;  ///< Gaussian kernel sigma
+  float unsharp_amount = 0.5f; ///< Sharpening strength (0 = none, 1 = full)
+};
+
 /// CPU-based underwater image enhancement pipeline.
 ///
 /// Pipeline stages (applied in order):
@@ -32,16 +43,7 @@ namespace cuvslam::enhancement {
 /// For MONO8 input only stages 2 (CLAHE directly) and 3 are applied.
 class UnderwaterEnhancerCPU : public IImageEnhancer {
 public:
-  struct Settings {
-    // CLAHE
-    int clahe_tile_cols = 8;     ///< Number of tile columns
-    int clahe_tile_rows = 8;     ///< Number of tile rows
-    float clahe_clip_limit = 2.0f;  ///< Contrast clip limit (multiplier over uniform distribution)
 
-    // Unsharp mask
-    float unsharp_sigma = 1.0f;  ///< Gaussian kernel sigma
-    float unsharp_amount = 0.5f; ///< Sharpening strength (0 = none, 1 = full)
-  };
 
   explicit UnderwaterEnhancerCPU(const Settings& settings = Settings{});
 

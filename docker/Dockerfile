@@ -136,7 +136,7 @@ RUN printf '#!/usr/bin/env bash\n\
 RUN printf '#!/usr/bin/env bash\n\
     set -e\n\
     dev-build "${1:-Release}"\n\
-    pip3 install /cuvslam/python/ --break-system-packages --no-build-isolation\n\
+    pip3 install /cuvslam/python/ --break-system-packages\n\
     echo "PyCuVSLAM installed."\n' > /usr/local/bin/dev-install-py \
     && chmod +x /usr/local/bin/dev-install-py
 

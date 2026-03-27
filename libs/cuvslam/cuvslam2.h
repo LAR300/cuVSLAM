@@ -438,6 +438,8 @@ public:
     bool debug_imu_mode = false;
     /// RGBD odometry settings.
     RGBDSettings rgbd_settings;
+    /// Enable underwater image enhancement. Default: false
+    bool enable_image_enhancement = true;
   };
 
   // TODO(vikuznetsov): remove when https://gcc.gnu.org/bugzilla/show_bug.cgi?id=88165 is fixed
