@@ -49,6 +49,7 @@ set(LIBS
     pipelines
     map
     imu
+    enhancement
     cnpy::cnpy
     )
 

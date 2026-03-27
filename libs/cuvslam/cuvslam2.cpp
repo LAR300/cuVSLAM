@@ -23,6 +23,8 @@
 #include "common/coordinate_system.h"
 #include "common/error.h"
 #include "common/isometry.h"
+#include "enhancement/image_enhancer.h"
+#include "enhancement/image_enhancer_cpu.h"
 #include "math/twist_to_angle.h"
 #include "odometry/increment_pose.h"
 #include "odometry/mono_visual_odometry.h"
@@ -290,6 +292,7 @@ public:
   std::vector<std::unique_ptr<camera::ICameraModel>> cameras_models;
   std::unique_ptr<sof::ImageManager> image_manager;
   std::unique_ptr<odom::IVisualOdometry> visual_odometry;
+  std::unique_ptr<enhancement::IImageEnhancer> image_enhancer;
   // state
   FrameId frame_id{0};
   sof::Images prev_image_ptrs;
@@ -444,6 +447,10 @@ Odometry::Odometry(const Rig& rig, const Config& cfg) {
   tracker->image_manager->init(shape, rig.cameras.size() * cache_size, cfg.use_gpu,
                                cfg.odometry_mode == OdometryMode::RGBD ? cache_size : 0);
 
+  if (cfg.enable_image_enhancement) {
+    tracker->image_enhancer = std::make_unique<enhancement::UnderwaterEnhancerCPU>();
+  }
+
   impl = std::move(tracker);
 
   DumpConfiguration(impl->debug_dump_directory, rig, cfg);
@@ -528,6 +535,12 @@ PoseEstimate Odometry::Track(const ImageSet& images, const ImageSet& masks, cons
     ptr->set_image_meta(meta);
     cuvslam_images_ptrs.insert({cam_id, ptr});
     impl->image_contexts.insert({cam_id, std::static_pointer_cast<Odometry::State::Context>(ptr)});
+  }
+
+  if (impl->image_enhancer) {
+    for (auto& [cam_id, source] : image_sources) {
+      impl->image_enhancer->enhance(source, image_metas[cam_id].shape);
+    }
   }
 
   Matrix6T static_info_exp = Matrix6T::Identity();

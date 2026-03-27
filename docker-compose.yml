@@ -8,7 +8,7 @@ services:
     network_mode: host
     build:
       context: .
-      dockerfile: docker/Dockerfile.realsense-cu13
+      dockerfile: docker/Dockerfile
     deploy:
       resources:
         reservations:
@@ -24,11 +24,16 @@ services:
       - QT_X11_NO_MITSHM=1
       - _X11_NO_MITSHM=1
       - _MITSHM=0
+      - CCACHE_DIR=/cuvslam/.ccache
     volumes:
       - .:/cuvslam
       - /tmp/.X11-unix:/tmp/.X11-unix
       - /tmp/.docker.xauth:/tmp/.docker.xauth
       - ${DATASETS:-${HOME}/.datasets}:${DATASETS:-${HOME}/datasets}
       - /dev/bus/usb:/dev/bus/usb
+      - ccache:/cuvslam/.ccache
     devices:
       - /dev/bus/usb
+
+volumes:
+  ccache:
