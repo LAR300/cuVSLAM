@@ -17,7 +17,7 @@ import pyzed.sl as sl
 import rerun as rr
 import rerun.blueprint as rrb
 
-svo_filename = "recording.svo2"
+svo_filename = "/cuvslam/dataset/tank.svo2"
 rich_vis = True  # Draw observation and landmarks in addition to the trajectory. May slow down visualization.
 throttle_vis = True  # Do not visualize all frames, just one frame per second. Makes sense for long recordings.
 enable_slam = True
@@ -51,6 +51,7 @@ def init_cuvslam_from_zed(zed_calibration: sl.CalibrationParameters):
     cu_cameras[1].rig_from_camera.translation[0] = zed_calibration.get_camera_baseline()
     cu_odom_cfg = cuvslam.Tracker.OdometryConfig(async_sba=False, enable_final_landmarks_export=rich_vis,
                                                  rectified_stereo_camera=True,
+                                                 enable_image_enhancement=False,
                                                  multicam_mode=cuvslam.Tracker.MulticameraMode.Performance)
     if enable_slam:
         cu_slam_cfg = cuvslam.Tracker.SlamConfig(enable_reading_internals=True, map_cell_size=2,
