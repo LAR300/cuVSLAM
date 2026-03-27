@@ -439,7 +439,7 @@ public:
     /// RGBD odometry settings.
     RGBDSettings rgbd_settings;
     /// Enable underwater image enhancement. Default: false
-    bool enable_image_enhancement = true;
+    bool enable_image_enhancement = false;
   };
 
   // TODO(vikuznetsov): remove when https://gcc.gnu.org/bugzilla/show_bug.cgi?id=88165 is fixed

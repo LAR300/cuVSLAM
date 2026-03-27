@@ -431,7 +431,7 @@ NB_MODULE(pycuvslam, m) {
   nb::class_<Odometry::Config>(odom_cls, "Config")
       // WARNING: the order of init arguments in this definition must coincide with the order in the structure
       .def(nb::init<Odometry::MulticameraMode, Odometry::OdometryMode, bool, bool, bool, bool, bool, bool, bool, bool,
-                    float, std::string_view, bool, const Odometry::RGBDSettings&>(),
+                    float, std::string_view, bool, const Odometry::RGBDSettings&, bool>(),
            nb::kw_only(), nb::arg("multicam_mode") = Odometry::Config{}.multicam_mode,
            nb::arg("odometry_mode") = Odometry::Config{}.odometry_mode, nb::arg("use_gpu") = Odometry::Config{}.use_gpu,
            nb::arg("async_sba") = Odometry::Config{}.async_sba,
@@ -444,7 +444,8 @@ NB_MODULE(pycuvslam, m) {
            nb::arg("max_frame_delta_s") = Odometry::Config{}.max_frame_delta_s,
            nb::arg("debug_dump_directory") = Odometry::Config{}.debug_dump_directory,
            nb::arg("debug_imu_mode") = Odometry::Config{}.debug_imu_mode,
-           nb::arg("rgbd_settings") = Odometry::Config{}.rgbd_settings)
+           nb::arg("rgbd_settings") = Odometry::Config{}.rgbd_settings,
+           nb::arg("enable_image_enhancement") = Odometry::Config{}.enable_image_enhancement)
       .def_rw("multicam_mode", &Odometry::Config::multicam_mode, "See :class:`Odometry.MulticameraMode`")
       .def_rw("odometry_mode", &Odometry::Config::odometry_mode, "See :class:`Odometry.OdometryMode`")
       .def_rw("use_gpu", &Odometry::Config::use_gpu, "Enable to use GPU acceleration")
@@ -465,7 +466,9 @@ NB_MODULE(pycuvslam, m) {
               "Directory for debug data dumps. If empty, no debug data will be dumped")
       .def_rw("debug_imu_mode", &Odometry::Config::debug_imu_mode, "Enable IMU debug mode")
       .def_rw("rgbd_settings", &Odometry::Config::rgbd_settings,
-              "Settings for RGB-D odometry mode. See :class:`Odometry.RGBDSettings`");
+              "Settings for RGB-D odometry mode. See :class:`Odometry.RGBDSettings`")
+      .def_rw("enable_image_enhancement", &Odometry::Config::enable_image_enhancement,
+              "Enable underwater image enhancement preprocessing");
 
   // Odometry::State binding
   nb::class_<Odometry::State>(odom_cls, "State",

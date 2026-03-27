@@ -44,7 +44,6 @@ struct Settings {
 class UnderwaterEnhancerCPU : public IImageEnhancer {
 public:
 
-
   explicit UnderwaterEnhancerCPU(const Settings& settings = Settings{});
 
   void enhance(ImageSource& source, const ImageShape& shape) override;
